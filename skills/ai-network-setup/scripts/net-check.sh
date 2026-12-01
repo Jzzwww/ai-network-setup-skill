@@ -13,7 +13,7 @@
 #   EXPECTED_IP=<固定出口地址> ./scripts/net-check.sh
 #
 # 未设置 EXPECTED_IP 时，不要求出口等于某一个地址（订阅模式的正常情况）。
-# 组不存在是 FAIL。dns-guard 没装是 INFO，不是故障。
+# 组不存在是 FAIL。dns-guard 没装是 INFO，不是故障。TUN + fake-ip 时它应保持关闭。
 # 退出码: 0 无 FAIL/WARN，1 有 WARN，2 有 FAIL，3 --json 但没有可用的 python3。
 # 兼容 macOS 自带 bash 3.2。
 
@@ -587,8 +587,9 @@ fi
 if command -v launchctl >/dev/null 2>&1; then
   if launchctl list 2>/dev/null | awk '{print $3}' | grep -qx 'com.example.dns-guard'; then
     note OK "可选组件 dns-guard 已加载"
+    note INFO "若同时开着 TUN + fake-ip，dns-guard 会和客户端轮流改系统 DNS。这种配法下应保持关闭，见 references/04-company-vpn.md。"
   else
-    note INFO "dns-guard 未安装或未加载。它是可选项，只在 VPN 反复改写 DNS 时才需要；没装不是故障。"
+    note INFO "dns-guard 未安装或未加载。默认保持关闭；TUN + fake-ip 时不要启用，它会和客户端抢系统 DNS。没装不是故障。"
   fi
 else
   note INFO "当前系统没有 launchctl，跳过可选组件 dns-guard。"

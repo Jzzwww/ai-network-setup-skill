@@ -4,7 +4,7 @@
 
 - 不提交真实凭据、订阅 URL、个人出口地址、单位内部域名。用 `REPLACE_ME` 或文档网段。
 - 组名用 `AI-EXIT`。命令使用技能目录内的相对路径（`scripts/`、`templates/`），不要指向技能目录的上两级。
-- 新增步骤标出 `[用户UI]`、`[Agent只读]`、`[Agent需确认]`，并写清 pass/fail 和回滚。
+- 写入系统或配置前标出 `[Agent需确认]`，并写清 pass/fail 和回滚。只读命令和界面点击不必每行都打标签。
 - 脚本保持 `shellcheck -S warning` 无告警。只读脚本不要改系统配置。
 - 价格和性能数字需要来源，否则写「需自行核实」。English contributions are welcome.
 

@@ -18,13 +18,16 @@ const AI_EXIT = "AI-EXIT";
 const SUB_NODES = ["REPLACE_ME_NODE_1", "REPLACE_ME_NODE_2"];
 
 // 仅 fixed-exit 读取。subscription 模式下这些占位符可以留着。
+// 多条前置到达同一个出口。Fallback 顺序是 viaA → viaB → viaC → direct
+// （生成的名字是 ISP-via1、ISP-via2、ISP-via3、ISP-direct）。
+// 没有的前置删掉。想让坏一条不换地址，至少留两条。
 const ISP = {
   server: "REPLACE_ME_ISP_HOST",
   port: 0,
   username: "REPLACE_ME_ISP_USER",
   password: "REPLACE_ME_ISP_PASSWORD",
 };
-const HOPS = ["REPLACE_ME_HOP_1", "REPLACE_ME_HOP_2"];
+const HOPS = ["REPLACE_ME_HOP_1", "REPLACE_ME_HOP_2", "REPLACE_ME_HOP_3"];
 
 // enabled 仍是 false 的条目不会写入规则。示例里的域名只说明写法。
 // 改成你实际使用、且在你所在地区官方支持的服务，再把 enabled 设为 true。不用的删掉。
@@ -130,6 +133,9 @@ function main(config) {
     members = SUB_NODES.slice();
   }
 
+  // 健康检查间隔单位是秒。短则坏前置发现得快，但检查一抖就会切换，
+  // 正在进行的连接仍可能断一下。固定出口模式下新连接的地址不变。
+  // 示例 300 秒偏稳。url 用通用 204，不要改成某一家 AI 的网站。
   // 若内核报未知字段 expected-status，删掉这一项即可。
   config["proxy-groups"].unshift({
     name: AI_EXIT,
