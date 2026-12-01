@@ -145,7 +145,7 @@ if [ "$OS_NAME" = "Darwin" ]; then
 else
   fact os_version "$(uname -r)"
   fact supported no
-  note INFO "当前系统是 ${OS_NAME}。Windows、Linux、Android 的配置步骤都还没写，请停在这里，不要把 macOS 步骤套过去。"
+  note INFO "当前系统是 ${OS_NAME}，macOS 步骤不适用。Windows 和 Linux 还没有步骤。Android 的说明在 references/03-mobile.md，只来自一台设备，不要套用本脚本。"
 fi
 fact external_http no
 
